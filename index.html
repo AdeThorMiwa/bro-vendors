@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bro — Vendor Intake</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:           #0e0e0f;
+      --surface:      #18181b;
+      --surface-2:    #1f1f23;
+      --accent:       #00e57a;
+      --accent-muted: rgba(0,229,122,0.5);
+      --accent-glow:  rgba(0,229,122,0.12);
+      --accent-border:rgba(0,229,122,0.3);
+      --text:         #ffffff;
+      --text-2:       rgba(255,255,255,0.55);
+      --text-3:       rgba(255,255,255,0.35);
+      --border:       rgba(255,255,255,0.06);
+      --border-hover: rgba(255,255,255,0.12);
+      --error:        #f87171;
+      --error-border: rgba(248,113,113,0.4);
+      --error-bg:     rgba(248,113,113,0.08);
+      --radius:       16px;
+      --radius-sm:    12px;
+      --input-h:      50px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* ── Header ── */
+    .app-header {
+      background: rgba(14,14,15,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .app-header h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--text);
+      font-family: 'Inter', monospace;
+    }
+    .app-header h1 span { color: var(--accent); }
+    .app-header p  { font-size: 11px; color: var(--text-3); margin-top: 1px; letter-spacing: .04em; }
+    .header-row { display: flex; align-items: center; justify-content: space-between; }
+    .session-badge {
+      background: var(--accent-glow);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* ── Layout ── */
+    .main { padding: 16px 14px 80px; max-width: 480px; margin: 0 auto; }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--accent);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title::before {
+      content: '';
+      display: block;
+      width: 3px;
+      height: 12px;
+      background: var(--accent);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* ── Form fields ── */
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-2);
+      margin-bottom: 7px;
+      letter-spacing: .01em;
+    }
+    label .req { color: var(--accent); margin-left: 2px; }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="time"],
+    select,
+    textarea {
+      width: 100%;
+      height: var(--input-h);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0 14px;
+      font-size: 15px;
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--surface-2);
+      appearance: none;
+      -webkit-appearance: none;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input::placeholder, textarea::placeholder { color: var(--text-3); }
+    textarea {
+      height: auto;
+      min-height: 90px;
+      padding: 12px 14px;
+      resize: vertical;
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(255,255,255,0.35)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 38px;
+    }
+    select option { background: #18181b; color: #fff; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    input.invalid, select.invalid, textarea.invalid {
+      border-color: var(--error-border);
+      box-shadow: 0 0 0 3px var(--error-bg);
+    }
+    input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(1) opacity(.4); }
+
+    .field-hint { font-size: 12px; color: var(--text-3); margin-top: 4px; }
+    .field-error {
+      font-size: 12px;
+      color: var(--error);
+      margin-top: 5px;
+      display: none;
+    }
+    .field-error.show { display: block; }
+
+    /* ── Checkboxes ── */
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .checkbox-grid.single-col { grid-template-columns: 1fr; }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+      user-select: none;
+      min-height: 44px;
+    }
+    .check-item:has(input:checked) {
+      border-color: var(--accent-border);
+      background: var(--accent-glow);
+    }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      border: 1.5px solid var(--border-hover);
+      border-radius: 5px;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      position: relative;
+      background: var(--surface-2);
+      transition: background .15s, border-color .15s;
+      flex-shrink: 0;
+    }
+    .check-item input[type="checkbox"]:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .check-item input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      top: 2px; left: 5px;
+      width: 5px; height: 9px;
+      border: 2px solid #000;
+      border-top: none; border-left: none;
+      transform: rotate(45deg);
+    }
+    .check-item span { font-size: 13px; color: var(--text-2); line-height: 1.3; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: var(--input-h);
+      padding: 0 20px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 600;
+      font-family: 'Inter', system-ui, sans-serif;
+      cursor: pointer;
+      border: none;
+      transition: transform .12s, box-shadow .12s, opacity .15s;
+      text-decoration: none;
+    }
+    .btn:disabled { opacity: .45; pointer-events: none; }
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+      width: 100%;
+      box-shadow: 0 0 20px rgba(0,229,122,0.25);
+    }
+    .btn-primary:active { transform: scale(.97); box-shadow: 0 0 8px rgba(0,229,122,0.15); }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:active { transform: scale(.97); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      padding: 0 14px;
+      height: 38px;
+      font-size: 13px;
+    }
+    .btn-ghost:active { background: var(--accent-glow); }
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--error);
+      border: 1px solid var(--error-border);
+      padding: 0 10px;
+      height: 32px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .btn-sm {
+      height: 40px;
+      font-size: 14px;
+      padding: 0 16px;
+    }
+
+    /* ── GPS block ── */
+    .gps-block {
+      border: 1px dashed var(--border-hover);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      text-align: center;
+      background: var(--surface-2);
+    }
+    .gps-block.captured {
+      border-style: solid;
+      border-color: var(--accent-border);
+      background: var(--accent-glow);
+      text-align: left;
+    }
+    .gps-coords {
+      font-size: 13px;
+      color: var(--accent);
+      font-family: 'Inter', monospace;
+      font-weight: 500;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+    .gps-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .gps-hint {
+      font-size: 12px;
+      color: var(--text-3);
+      margin-bottom: 14px;
+    }
+    .spinner {
+      display: inline-block;
+      width: 16px; height: 16px;
+      border: 2px solid rgba(0,0,0,.25);
+      border-top-color: #000;
+      border-radius: 50%;
+      animation: spin .6s linear infinite;
+      vertical-align: middle;
+    }
+    .spinner-accent {
+      border-color: var(--accent-border);
+      border-top-color: var(--accent);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Dynamic item entry ── */
+    .item-form {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      background: var(--surface-2);
+      margin-bottom: 14px;
+    }
+    .item-form .field { margin-bottom: 10px; }
+    .item-form label { font-size: 11px; }
+    .item-form input, .item-form select {
+      height: 42px;
+      font-size: 14px;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+    /* ── Item cards list ── */
+    .item-list { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      background: var(--surface-2);
+    }
+    .item-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .item-card-name { font-weight: 600; font-size: 14px; color: var(--text); }
+    .item-card-price { font-size: 13px; color: var(--accent); font-weight: 600; margin-top: 2px; }
+    .item-card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .badge {
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-3);
+      border: 1px solid var(--border-hover);
+    }
+    .badge-accent {
+      background: var(--accent-glow);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+    .empty-state {
+      text-align: center;
+      padding: 22px;
+      color: var(--text-3);
+      font-size: 13px;
+      border: 1px dashed var(--border-hover);
+      border-radius: var(--radius-sm);
+    }
+
+    /* ── Error summary ── */
+    .error-summary {
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .error-summary.show { display: block; }
+    .error-summary h3 { font-size: 12px; color: var(--error); font-weight: 700; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .06em; }
+    .error-summary ul { padding-left: 18px; }
+    .error-summary li { font-size: 13px; color: var(--error); margin-bottom: 3px; opacity: .9; }
+
+    /* ── Submit row ── */
+    .submit-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .btn-submit-main { height: 54px; font-size: 16px; letter-spacing: -.01em; }
+
+    /* ── Success screen ── */
+    #success-screen {
+      display: none;
+      padding: 40px 20px;
+      text-align: center;
+      min-height: 100vh;
+      background: var(--bg);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #success-screen.show { display: flex; }
+    .success-icon {
+      width: 72px; height: 72px;
+      background: var(--accent-glow);
+      border: 1px solid var(--accent-border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 22px;
+      font-size: 28px;
+      color: var(--accent);
+      box-shadow: 0 0 32px rgba(0,229,122,0.2);
+    }
+    #success-screen h2 { font-size: 24px; font-weight: 700; letter-spacing: -.4px; color: var(--text); margin-bottom: 6px; }
+    #success-screen p { color: var(--text-2); margin-bottom: 6px; font-size: 14px; }
+    .success-vendor-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 8px 0 20px;
+      letter-spacing: -.3px;
+    }
+    .success-count {
+      font-size: 13px;
+      color: var(--text-3);
+      margin-bottom: 32px;
+    }
+
+    /* ── Misc ── */
+    .section-divider { height: 1px; background: var(--border); margin: 14px 0; }
+    #form-screen { display: block; }
+  </style>
+</head>
+<body>
+
+<!-- ═══ SUCCESS SCREEN ═══ -->
+<div id="success-screen">
+  <div class="success-icon">✓</div>
+
+  <h2>Vendor saved!</h2>
+  <p>Successfully logged:</p>
+  <div class="success-vendor-name" id="success-name"></div>
+  <p class="success-count" id="success-count"></p>
+  <button class="btn btn-primary" style="max-width:320px;width:100%;" onclick="resetForNext()">
+    + Add another vendor
+  </button>
+</div>
+
+<!-- ═══ FORM SCREEN ═══ -->
+<div id="form-screen">
+
+  <header class="app-header">
+    <div class="header-row">
+      <div>
+        <h1><span>Bro</span> — vendor intake</h1>
+        <p>Sango to Ojoo field survey</p>
+      </div>
+      <div class="session-badge" id="session-badge">0 saved</div>
+    </div>
+  </header>
+
+  <main class="main">
+    <form id="vendor-form" novalidate>
+
+      <!-- 1. BASIC INFO -->
+      <div class="card">
+        <div class="card-title">1 · Basic info</div>
+
+        <div class="field">
+          <label for="business_name">Business name <span class="req">*</span></label>
+          <input type="text" id="business_name" name="business_name" placeholder="e.g. Mama Titi Kitchen" autocomplete="off" />
+          <div class="field-error" id="err-business_name">Business name is required</div>
+        </div>
+
+        <div class="field">
+          <label for="owner_name">Owner / contact name</label>
+          <input type="text" id="owner_name" name="owner_name" placeholder="e.g. Titilayo Adewale" autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number <span class="req">*</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="e.g. 08012345678" />
+          <div class="field-error" id="err-phone">Phone number is required</div>
+        </div>
+
+        <div class="field">
+          <label for="whatsapp">WhatsApp number <span style="font-weight:400;color:var(--text-muted)">(if different)</span></label>
+          <input type="tel" id="whatsapp" name="whatsapp" placeholder="Leave blank if same as phone" />
+        </div>
+      </div>
+
+      <!-- 2. LOCATION -->
+      <div class="card">
+        <div class="card-title">2 · Location</div>
+
+        <div class="field">
+          <label>GPS coordinates <span class="req">*</span></label>
+          <div class="gps-block" id="gps-block">
+            <div class="gps-hint" id="gps-hint">Tap below to capture your current location</div>
+            <button type="button" class="btn btn-ghost" id="gps-btn" onclick="captureGPS()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+              Capture location
+            </button>
+          </div>
+          <div class="field-error" id="err-gps">Location must be captured before submitting</div>
+        </div>
+
+        <div class="field">
+          <label for="area">Area / neighbourhood <span class="req">*</span></label>
+          <select id="area" name="area" onchange="toggleOtherArea()">
+            <option value="">— Select area —</option>
+            <option>Sango</option>
+            <option>Moniya</option>
+            <option>Ojoo</option>
+            <option>Akinyele</option>
+            <option>Apata</option>
+            <option>Agodi</option>
+            <option>Bodija</option>
+            <option>Challenge</option>
+            <option>Elebu</option>
+            <option>Iwo Road</option>
+            <option>Mokola</option>
+            <option>New Garage</option>
+            <option>Oluyole</option>
+            <option>Ring Road</option>
+            <option>Samonda</option>
+            <option>UI / Abadina</option>
+            <option>Other</option>
+          </select>
+          <div class="field-error" id="err-area">Please select an area</div>
+        </div>
+
+        <div class="field" id="area-other-field" style="display:none">
+          <label for="area_other">Specify area <span class="req">*</span></label>
+          <input type="text" id="area_other" name="area_other" placeholder="e.g. Eleyele" />
+          <div class="field-error" id="err-area_other">Please specify the area</div>
+        </div>
+
+        <div class="field">
+          <label for="street_address">Street address / landmark <span class="req">*</span></label>
+          <input type="text" id="street_address" name="street_address" placeholder="e.g. Beside UBA, Sango junction" />
+          <div class="field-error" id="err-street_address">Street address is required</div>
+        </div>
+
+        <div class="field">
+          <label for="directions">Additional directions / notes</label>
+          <input type="text" id="directions" name="directions" placeholder="e.g. Behind the mosque, blue gate" />
+        </div>
+      </div>
+
+      <!-- 3. VENDOR TYPE -->
+      <div class="card">
+        <div class="card-title">3 · Vendor type</div>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">Select all that apply <span class="req">*</span></p>
+        <div class="checkbox-grid" id="vendor-type-grid">
+          <!-- injected by JS -->
+        </div>
+        <div id="vendor-type-other-field" style="display:none;margin-top:10px;">
+          <label for="vendor_type_other">Specify vendor type <span class="req">*</span></label>
+          <input type="text" id="vendor_type_other" name="vendor_type_other" placeholder="Describe the vendor type" />
+          <div class="field-error" id="err-vendor_type_other">Please specify the vendor type</div>
+        </div>
+        <div class="field-error" id="err-vendor_type" style="margin-top:8px;">Select at least one vendor type</div>
+      </div>
+
+      <!-- 4. GOODS -->
+      <div class="card">
+        <div class="card-title">4 · Goods offered</div>
+
+        <div class="item-form" id="good-form">
+          <div class="row-2">
+            <div class="field">
+              <label>Item name <span class="req">*</span></label>
+              <input type="text" id="g-name" placeholder="e.g. Jollof rice" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label>Price in ₦ <span class="req">*</span></label>
+              <input type="number" id="g-price" placeholder="e.g. 500" min="0" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>Price type</label>
+              <select id="g-price-type">
+                <option value="Fixed">Fixed</option>
+                <option value="Negotiable">Negotiable</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Unit / qty</label>
+              <input type="text" id="g-unit" placeholder="e.g. per plate" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Availability</label>
+            <select id="g-availability">
+              <option value="Always available">Always available</option>
+              <option value="Seasonal">Seasonal</option>
+              <option value="Out of stock">Out of stock</option>
+            </select>
+          </div>
+          <div class="field-error" id="err-good-form" style="margin-bottom:8px;"></div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="addGood()">+ Add good</button>
+        </div>
+
+        <div id="goods-list">
+          <div class="empty-state" id="goods-empty">No goods added yet</div>
+        </div>
+      </div>
+
+      <!-- 5. SERVICES -->
+      <div class="card">
+        <div class="card-title">5 · Services offered</div>
+
+        <div class="item-form" id="service-form">
+          <div class="row-2">
+            <div class="field">
+              <label>Service name <span class="req">*</span></label>
+              <input type="text" id="s-name" placeholder="e.g. Delivery" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label>Price in ₦ <span style="font-weight:400;color:var(--text-muted)">(optional)</span></label>
+              <input type="number" id="s-price" placeholder="Leave blank if quote" min="0" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>Price type</label>
+              <select id="s-price-type">
+                <option value="Fixed">Fixed</option>
+                <option value="Negotiable">Negotiable</option>
+                <option value="Quote-based">Quote-based</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Turnaround time</label>
+              <input type="text" id="s-turnaround" placeholder="e.g. same day" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Service area</label>
+            <select id="s-area">
+              <option value="On-site only">On-site only</option>
+              <option value="Can send to customer">Can send to customer</option>
+              <option value="Both">Both</option>
+            </select>
+          </div>
+          <div class="field-error" id="err-service-form" style="margin-bottom:8px;"></div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="addService()">+ Add service</button>
+        </div>
+
+        <div id="services-list">
+          <div class="empty-state" id="services-empty">No services added yet</div>
+        </div>
+      </div>
+
+      <!-- 6. AVAILABILITY -->
+      <div class="card">
+        <div class="card-title">6 · Availability</div>
+
+        <div class="field">
+          <label>Operating days <span class="req">*</span></label>
+          <div class="checkbox-grid" id="days-grid">
+            <!-- injected by JS -->
+          </div>
+          <div class="field-error" id="err-days">Select at least one operating day</div>
+        </div>
+
+        <div class="row-2" style="margin-top:14px;">
+          <div class="field">
+            <label for="open_time">Opening time <span class="req">*</span></label>
+            <input type="time" id="open_time" name="open_time" />
+            <div class="field-error" id="err-open_time">Opening time is required</div>
+          </div>
+          <div class="field">
+            <label for="close_time">Closing time <span class="req">*</span></label>
+            <input type="time" id="close_time" name="close_time" />
+            <div class="field-error" id="err-close_time">Closing time is required</div>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:14px;">
+          <label for="hours_note">Seasonal / irregular hours note</label>
+          <input type="text" id="hours_note" name="hours_note" placeholder="e.g. Closed on public holidays" />
+        </div>
+      </div>
+
+      <!-- 7. INTEREST IN BRO -->
+      <div class="card">
+        <div class="card-title">7 · Interest in Bro</div>
+
+        <div class="field">
+          <label for="interest_level">Interest level <span class="req">*</span></label>
+          <select id="interest_level" name="interest_level">
+            <option value="">— Select —</option>
+            <option value="Very interested — follow up ASAP">Very interested — follow up ASAP</option>
+            <option value="Interested — needs more info">Interested — needs more info</option>
+            <option value="Neutral / unsure">Neutral / unsure</option>
+            <option value="Not interested">Not interested</option>
+          </select>
+          <div class="field-error" id="err-interest_level">Please select an interest level</div>
+        </div>
+
+        <div class="field">
+          <label for="followup_time">Best time to follow up</label>
+          <input type="text" id="followup_time" name="followup_time" placeholder="e.g. Weekday mornings" />
+        </div>
+      </div>
+
+      <!-- 8. NOTES -->
+      <div class="card">
+        <div class="card-title">8 · Notes</div>
+
+        <div class="field">
+          <label for="observations">General observations</label>
+          <textarea id="observations" name="observations" placeholder="e.g. Heavy foot traffic in the morning, vendor is friendly and open to partnerships, well-organised stall…"></textarea>
+        </div>
+
+        <!-- Agent name field commented out — hardcoded as "Tom" in submission -->
+        <!-- <div class="field">
+          <label for="agent_name">Agent name <span class="req">*</span></label>
+          <input type="text" id="agent_name" name="agent_name" placeholder="Your full name" />
+          <div class="field-error" id="err-agent_name">Agent name is required</div>
+        </div> -->
+      </div>
+
+      <!-- ERROR SUMMARY -->
+      <div class="error-summary" id="error-summary">
+        <h3>Please fix the following before submitting:</h3>
+        <ul id="error-list"></ul>
+      </div>
+
+      <!-- SUBMIT -->
+      <div class="submit-row">
+        <button type="submit" class="btn btn-primary btn-submit-main" id="submit-btn">
+          Submit vendor
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="confirmClear()">
+          Clear form
+        </button>
+      </div>
+
+    </form>
+  </main>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// CONFIG — swap in your endpoint here
+// ═══════════════════════════════════════════════
+const CONFIG = {
+  SHEET_ENDPOINT: 'https://script.google.com/macros/s/AKfycbx4s7gQjWPvt_lTtLdIQoH6KK2_MyPdPdBK88tdyyJfH5R7BXIInTdp8mGYGw_EF3AA/exec',
+};
+
+// ═══════════════════════════════════════════════
+// SESSION STATE
+// ═══════════════════════════════════════════════
+const SESSION_ID = 'bro-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+let sessionCount = parseInt(sessionStorage.getItem('bro_count') || '0', 10);
+let gpsData = null; // { lat, lng }
+let goods = [];
+let services = [];
+
+function updateBadge() {
+  document.getElementById('session-badge').textContent =
+    sessionCount === 1 ? '1 saved' : sessionCount + ' saved';
+}
+updateBadge();
+
+// ═══════════════════════════════════════════════
+// VENDOR TYPE CHECKBOXES
+// ═══════════════════════════════════════════════
+const VENDOR_TYPES = [
+  'Food & drink', 'Groceries / market', 'Household supplies',
+  'Pharmacy / health', 'Cleaning service', 'Laundry',
+  'Repairs / technician', 'Courier / logistics', 'Personal care / beauty',
+  'Printing & stationery', 'Electronics & accessories', 'Clothing & fashion',
+  'Furniture & home goods', 'Fresh produces', 'Butcher / meat',
+  'Bakery & confectionery', 'Event services', 'Tutoring / education', 'Other'
+];
+
+const vtGrid = document.getElementById('vendor-type-grid');
+VENDOR_TYPES.forEach(type => {
+  const label = document.createElement('label');
+  label.className = 'check-item';
+  const id = 'vt-' + type.replace(/\W+/g, '_');
+  label.innerHTML = `
+    <input type="checkbox" id="${id}" name="vendor_type" value="${type}"
+      onchange="handleVendorTypeChange()" />
+    <span>${type}</span>`;
+  vtGrid.appendChild(label);
+});
+
+function handleVendorTypeChange() {
+  const otherChecked = [...document.querySelectorAll('[name="vendor_type"]:checked')]
+    .some(cb => cb.value === 'Other');
+  document.getElementById('vendor-type-other-field').style.display = otherChecked ? 'block' : 'none';
+  if (!otherChecked) document.getElementById('vendor_type_other').value = '';
+  saveToStorage();
+}
+
+// ═══════════════════════════════════════════════
+// DAYS CHECKBOXES
+// ═══════════════════════════════════════════════
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const daysGrid = document.getElementById('days-grid');
+DAYS.forEach(day => {
+  const label = document.createElement('label');
+  label.className = 'check-item';
+  label.innerHTML = `
+    <input type="checkbox" id="day-${day}" name="days" value="${day}" onchange="saveToStorage()" />
+    <span>${day}</span>`;
+  daysGrid.appendChild(label);
+});
+
+// ═══════════════════════════════════════════════
+// AREA "OTHER" TOGGLE
+// ═══════════════════════════════════════════════
+function toggleOtherArea() {
+  const isOther = document.getElementById('area').value === 'Other';
+  document.getElementById('area-other-field').style.display = isOther ? 'block' : 'none';
+  if (!isOther) document.getElementById('area_other').value = '';
+  saveToStorage();
+}
+
+// ═══════════════════════════════════════════════
+// GEOLOCATION
+// ═══════════════════════════════════════════════
+function captureGPS() {
+  if (!navigator.geolocation) {
+    showGPSError('Geolocation is not supported by this browser.');
+    return;
+  }
+  const btn = document.getElementById('gps-btn');
+  const block = document.getElementById('gps-block');
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spinner"></span> Acquiring GPS…`;
+  block.classList.remove('captured');
+
+  navigator.geolocation.getCurrentPosition(
+    pos => {
+      gpsData = {
+        lat: pos.coords.latitude,
+        lng: pos.coords.longitude,
+        accuracy: pos.coords.accuracy
+      };
+      renderGPS();
+      clearFieldError('gps');
+      saveToStorage();
+    },
+    err => {
+      btn.disabled = false;
+      btn.innerHTML = `
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+        </svg>
+        Capture location`;
+      const msgs = {
+        1: 'Location permission denied. Please enable location in your browser settings.',
+        2: 'Position unavailable. Try moving to an open area.',
+        3: 'Location request timed out. Please try again.'
+      };
+      showGPSError(msgs[err.code] || 'Could not get location. Please try again.');
+    },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+  );
+}
+
+function renderGPS() {
+  const block = document.getElementById('gps-block');
+  block.classList.add('captured');
+  block.innerHTML = `
+    <div class="gps-label">Location captured</div>
+    <div class="gps-coords">
+      Lat: ${gpsData.lat.toFixed(6)}<br/>
+      Lng: ${gpsData.lng.toFixed(6)}<br/>
+      <span style="font-size:11px;color:var(--text-muted)">±${Math.round(gpsData.accuracy)}m accuracy</span>
+    </div>
+    <button type="button" class="btn btn-ghost" style="height:34px;font-size:12px;" onclick="captureGPS()">
+      ↺ Recapture
+    </button>`;
+}
+
+function showGPSError(msg) {
+  const hint = document.getElementById('gps-hint');
+  if (hint) hint.innerHTML = `<span style="color:var(--error);font-size:12px;">⚠ ${msg}</span>`;
+}
+
+// ═══════════════════════════════════════════════
+// GOODS
+// ═══════════════════════════════════════════════
+function addGood() {
+  const name = document.getElementById('g-name').value.trim();
+  const price = document.getElementById('g-price').value.trim();
+  const errEl = document.getElementById('err-good-form');
+
+  if (!name) { errEl.textContent = 'Item name is required'; errEl.classList.add('show'); return; }
+  if (!price) { errEl.textContent = 'Price is required'; errEl.classList.add('show'); return; }
+  errEl.classList.remove('show');
+
+  goods.push({
+    name,
+    price: parseFloat(price),
+    price_type: document.getElementById('g-price-type').value,
+    unit: document.getElementById('g-unit').value.trim(),
+    availability: document.getElementById('g-availability').value,
+  });
+
+  // clear inputs
+  ['g-name','g-price','g-unit'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('g-price-type').value = 'Fixed';
+  document.getElementById('g-availability').value = 'Always available';
+
+  renderGoods();
+  saveToStorage();
+}
+
+function deleteGood(i) {
+  goods.splice(i, 1);
+  renderGoods();
+  saveToStorage();
+}
+
+function renderGoods() {
+  const list = document.getElementById('goods-list');
+  const empty = document.getElementById('goods-empty');
+  if (goods.length === 0) {
+    list.innerHTML = '';
+    list.appendChild(document.getElementById('goods-empty') || createEmpty('goods-empty', 'No goods added yet'));
+    const e = document.getElementById('goods-empty');
+    if (e) e.style.display = 'block';
+    return;
+  }
+  list.innerHTML = goods.map((g, i) => `
+    <div class="item-card">
+      <div class="item-card-header">
+        <div>
+          <div class="item-card-name">${esc(g.name)}</div>
+          <div class="item-card-price">₦${Number(g.price).toLocaleString()}${g.unit ? ' · ' + esc(g.unit) : ''}</div>
+        </div>
+        <button type="button" class="btn btn-danger-ghost" onclick="deleteGood(${i})">Delete</button>
+      </div>
+      <div class="item-card-meta">
+        <span class="badge badge-accent">${esc(g.price_type)}</span>
+        <span class="badge">${esc(g.availability)}</span>
+      </div>
+    </div>`).join('');
+}
+
+function createEmpty(id, text) {
+  const d = document.createElement('div');
+  d.className = 'empty-state';
+  d.id = id;
+  d.textContent = text;
+  return d;
+}
+
+// ═══════════════════════════════════════════════
+// SERVICES
+// ═══════════════════════════════════════════════
+function addService() {
+  const name = document.getElementById('s-name').value.trim();
+  const errEl = document.getElementById('err-service-form');
+
+  if (!name) { errEl.textContent = 'Service name is required'; errEl.classList.add('show'); return; }
+  errEl.classList.remove('show');
+
+  const priceVal = document.getElementById('s-price').value.trim();
+  services.push({
+    name,
+    price: priceVal !== '' ? parseFloat(priceVal) : null,
+    price_type: document.getElementById('s-price-type').value,
+    turnaround: document.getElementById('s-turnaround').value.trim(),
+    service_area: document.getElementById('s-area').value,
+  });
+
+  ['s-name','s-price','s-turnaround'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('s-price-type').value = 'Fixed';
+  document.getElementById('s-area').value = 'On-site only';
+
+  renderServices();
+  saveToStorage();
+}
+
+function deleteService(i) {
+  services.splice(i, 1);
+  renderServices();
+  saveToStorage();
+}
+
+function renderServices() {
+  const list = document.getElementById('services-list');
+  if (services.length === 0) {
+    list.innerHTML = '<div class="empty-state" id="services-empty">No services added yet</div>';
+    return;
+  }
+  list.innerHTML = services.map((s, i) => `
+    <div class="item-card">
+      <div class="item-card-header">
+        <div>
+          <div class="item-card-name">${esc(s.name)}</div>
+          <div class="item-card-price">${s.price !== null ? '₦' + Number(s.price).toLocaleString() : 'Quote-based'}${s.turnaround ? ' · ' + esc(s.turnaround) : ''}</div>
+        </div>
+        <button type="button" class="btn btn-danger-ghost" onclick="deleteService(${i})">Delete</button>
+      </div>
+      <div class="item-card-meta">
+        <span class="badge badge-accent">${esc(s.price_type)}</span>
+        <span class="badge">${esc(s.service_area)}</span>
+      </div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════
+// LOCALSTORAGE
+// ═══════════════════════════════════════════════
+const STORAGE_KEY = 'bro_vendor_form_v1';
+let saveTimer = null;
+
+function saveToStorage() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(_doSave, 400);
+}
+
+function _doSave() {
+  const form = document.getElementById('vendor-form');
+  const data = {
+    fields: {},
+    gpsData,
+    goods,
+    services,
+    vendor_types: [...document.querySelectorAll('[name="vendor_type"]:checked')].map(c => c.value),
+    days: [...document.querySelectorAll('[name="days"]:checked')].map(c => c.value),
+  };
+  ['business_name','owner_name','phone','whatsapp','area','area_other','street_address',
+   'directions','vendor_type_other','open_time','close_time','hours_note',
+   'interest_level','followup_time','observations'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) data.fields[id] = el.value;
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function restoreFromStorage() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return;
+  try {
+    const data = JSON.parse(raw);
+    if (data.fields) {
+      Object.entries(data.fields).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      });
+    }
+    if (data.gpsData) {
+      gpsData = data.gpsData;
+      renderGPS();
+    }
+    if (data.goods) { goods = data.goods; renderGoods(); }
+    if (data.services) { services = data.services; renderServices(); }
+    if (data.vendor_types) {
+      data.vendor_types.forEach(v => {
+        const cb = document.querySelector(`[name="vendor_type"][value="${CSS.escape(v)}"]`);
+        if (cb) cb.checked = true;
+      });
+      handleVendorTypeChange();
+    }
+    if (data.days) {
+      data.days.forEach(d => {
+        const cb = document.querySelector(`[name="days"][value="${d}"]`);
+        if (cb) cb.checked = true;
+      });
+    }
+    // restore dependent UI
+    toggleOtherArea();
+  } catch(e) { /* ignore corrupted storage */ }
+}
+
+// Attach auto-save to all relevant inputs
+document.addEventListener('DOMContentLoaded', () => {
+  restoreFromStorage();
+  document.getElementById('vendor-form').addEventListener('input', saveToStorage);
+  document.getElementById('vendor-form').addEventListener('change', saveToStorage);
+});
+
+// ═══════════════════════════════════════════════
+// CLEAR FORM
+// ═══════════════════════════════════════════════
+function confirmClear() {
+  if (!confirm('Clear the entire form? All entered data will be lost.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+}
+
+// ═══════════════════════════════════════════════
+// VALIDATION
+// ═══════════════════════════════════════════════
+function clearFieldError(id) {
+  const errEl = document.getElementById('err-' + id);
+  const inputEl = document.getElementById(id);
+  if (errEl) errEl.classList.remove('show');
+  if (inputEl) inputEl.classList.remove('invalid');
+}
+
+function showFieldError(id) {
+  const errEl = document.getElementById('err-' + id);
+  const inputEl = document.getElementById(id);
+  if (errEl) errEl.classList.add('show');
+  if (inputEl) inputEl.classList.add('invalid');
+}
+
+function validateForm() {
+  const errors = [];
+
+  function check(id, label, condition) {
+    const el = document.getElementById(id);
+    const val = el ? el.value.trim() : '';
+    if (condition !== undefined ? !condition : !val) {
+      showFieldError(id);
+      errors.push(label);
+    } else {
+      clearFieldError(id);
+    }
+  }
+
+  check('business_name', 'Business name');
+  check('phone', 'Phone number');
+
+  // GPS
+  if (!gpsData) {
+    showFieldError('gps');
+    errors.push('GPS location (tap "Capture location")');
+  } else {
+    clearFieldError('gps');
+  }
+
+  check('area', 'Area / neighbourhood');
+  if (document.getElementById('area').value === 'Other') {
+    check('area_other', 'Area specification (Other)');
+  } else {
+    clearFieldError('area_other');
+  }
+  check('street_address', 'Street address / landmark');
+
+  // Vendor types
+  const vtChecked = [...document.querySelectorAll('[name="vendor_type"]:checked')];
+  const vtErrEl = document.getElementById('err-vendor_type');
+  if (vtChecked.length === 0) {
+    vtErrEl.classList.add('show');
+    errors.push('Vendor type (select at least one)');
+  } else {
+    vtErrEl.classList.remove('show');
+  }
+  if (vtChecked.some(cb => cb.value === 'Other')) {
+    check('vendor_type_other', 'Vendor type specification (Other)');
+  } else {
+    clearFieldError('vendor_type_other');
+  }
+
+  // Days
+  const daysChecked = [...document.querySelectorAll('[name="days"]:checked')];
+  const daysErr = document.getElementById('err-days');
+  if (daysChecked.length === 0) {
+    daysErr.classList.add('show');
+    errors.push('Operating days (select at least one)');
+  } else {
+    daysErr.classList.remove('show');
+  }
+
+  check('open_time', 'Opening time');
+  check('close_time', 'Closing time');
+  check('interest_level', 'Interest level');
+
+  return errors;
+}
+
+// ═══════════════════════════════════════════════
+// SUBMISSION
+// ═══════════════════════════════════════════════
+document.getElementById('vendor-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const errors = validateForm();
+  const summary = document.getElementById('error-summary');
+  const errList = document.getElementById('error-list');
+
+  if (errors.length > 0) {
+    errList.innerHTML = errors.map(e => `<li>${e}</li>`).join('');
+    summary.classList.add('show');
+    summary.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  summary.classList.remove('show');
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spinner"></span> Submitting…`;
+
+  const businessName = document.getElementById('business_name').value.trim();
+
+  const areaValue = document.getElementById('area').value;
+  const areaFinal = areaValue === 'Other'
+    ? document.getElementById('area_other').value.trim()
+    : areaValue;
+
+  const payload = {
+    timestamp:      new Date().toISOString(),
+    sessionId:      SESSION_ID,
+    businessName,
+    ownerName:      document.getElementById('owner_name').value.trim(),
+    phone:          document.getElementById('phone').value.trim(),
+    whatsapp:       document.getElementById('whatsapp').value.trim(),
+    latitude:       gpsData ? gpsData.lat : null,
+    longitude:      gpsData ? gpsData.lng : null,
+    area:           areaFinal,
+    address:        document.getElementById('street_address').value.trim(),
+    directions:     document.getElementById('directions').value.trim(),
+    vendorTypes:    [...document.querySelectorAll('[name="vendor_type"]:checked')].map(c => c.value).join(', '),
+    goods:          JSON.stringify(goods),
+    services:       JSON.stringify(services),
+    operatingDays:  [...document.querySelectorAll('[name="days"]:checked')].map(c => c.value).join(', '),
+    opens:          document.getElementById('open_time').value,
+    closes:         document.getElementById('close_time').value,
+    seasonalHours:  document.getElementById('hours_note').value.trim(),
+    interestLevel:  document.getElementById('interest_level').value,
+    followUpTime:   document.getElementById('followup_time').value.trim(),
+    agentNotes:     document.getElementById('observations').value.trim(),
+    agentName:      'Tom',
+  };
+
+console.log(payload)
+
+  try {
+    // no-cors avoids CORS preflight issues with Google Apps Script redirects.
+    // The response is opaque but the data lands in the sheet on success.
+    await fetch(CONFIG.SHEET_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      redirect: 'follow',
+      mode: 'no-cors',
+      body: JSON.stringify(payload),
+    });
+
+    // Success (opaque response — assume ok if no network error thrown)
+    sessionCount++;
+    sessionStorage.setItem('bro_count', sessionCount);
+    localStorage.removeItem(STORAGE_KEY);
+    updateBadge();
+
+    document.getElementById('success-name').textContent = businessName;
+    document.getElementById('success-count').textContent =
+      `${sessionCount} vendor${sessionCount === 1 ? '' : 's'} logged this session`;
+
+    document.getElementById('form-screen').style.display = 'none';
+    document.getElementById('success-screen').classList.add('show');
+    window.scrollTo(0, 0);
+
+  } catch(err) {
+    btn.disabled = false;
+    btn.innerHTML = 'Submit vendor';
+
+    const errEl = document.getElementById('error-summary');
+    document.getElementById('error-list').innerHTML =
+      `<li>Submission failed: ${esc(err.message)}</li><li>Check your connection and try again.</li>`;
+    errEl.classList.add('show');
+    errEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+});
+
+// ═══════════════════════════════════════════════
+// RESET FOR NEXT VENDOR
+// ═══════════════════════════════════════════════
+function resetForNext() {
+  goods = [];
+  services = [];
+  gpsData = null;
+  document.getElementById('vendor-form').reset();
+  document.getElementById('goods-list').innerHTML =
+    '<div class="empty-state" id="goods-empty">No goods added yet</div>';
+  document.getElementById('services-list').innerHTML =
+    '<div class="empty-state" id="services-empty">No services added yet</div>';
+  document.getElementById('gps-block').classList.remove('captured');
+  document.getElementById('gps-block').innerHTML = `
+    <div class="gps-hint" id="gps-hint">Tap below to capture your current location</div>
+    <button type="button" class="btn btn-ghost" id="gps-btn" onclick="captureGPS()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+      </svg>
+      Capture location
+    </button>`;
+  document.getElementById('area-other-field').style.display = 'none';
+  document.getElementById('vendor-type-other-field').style.display = 'none';
+  document.getElementById('error-summary').classList.remove('show');
+  document.getElementById('submit-btn').disabled = false;
+  document.getElementById('submit-btn').textContent = 'Submit vendor';
+
+  // uncheck all checkboxes
+  document.querySelectorAll('[name="vendor_type"],[name="days"]').forEach(cb => cb.checked = false);
+
+  document.getElementById('success-screen').classList.remove('show');
+  document.getElementById('form-screen').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+
+// ═══════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════
+function esc(str) {
+  return String(str)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
